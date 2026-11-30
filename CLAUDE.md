@@ -20,6 +20,17 @@ Read both (and `docs/plan.md`) before planning any feature.
 - External services: Finverse (banks), IBKR gateway (investments, v2), FX rates: Open Exchange Rates + Frankfurter/ECB (ADR-0007)
 Update this section (and add an ADR) as each choice is made.
 
+## Git Preferences
+
+### Branching
+#### Naming
+There are no feature number or bug tickets, so an alternative strategy will be used for now:
+All branch names will follow this format: `bc/{type}/{xxx}-{description}`, where
+- `{type}` is 'chore', 'bug', or another conventional commit type.
+- `{xxx}` is a three-digit number starting from 001, per type.
+- `{description}` should describe the work, very succinctly, using kebab case.
+- Example: `bc/chore/001-setup-docker`
+
 ## Layout
 - Repo root: shared Claude config (`.claude/`), this file, `docs/`.
 - Apps: `apps/web`, `apps/bff`, `apps/api`, `apps/worker`; infrastructure in `infra/`.

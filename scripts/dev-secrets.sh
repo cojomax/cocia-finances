@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Copies the local Postgres settings from .env into .NET user secrets
 # (ConnectionStrings:Default). Re-run whenever .env changes.
-# The API and Worker share one UserSecretsId, so setting it once covers both.
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -19,6 +18,7 @@ set -a
 . "$env_file"
 set +a
 
+# Check that POSTGRES_PASSWORD is set.
 : "${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is empty in .env}"
 
 connection_string="Host=localhost;Port=5432;Database=${POSTGRES_DB:-cocia};Username=${POSTGRES_USER:-cocia};Password=${POSTGRES_PASSWORD}"
@@ -26,4 +26,4 @@ connection_string="Host=localhost;Port=5432;Database=${POSTGRES_DB:-cocia};Usern
 dotnet user-secrets set "ConnectionStrings:Default" "$connection_string" \
   --project "$repo_root/apps/api/Cocia.Api" > /dev/null
 
-echo "Set ConnectionStrings:Default in user secrets (shared by Cocia.Api and Cocia.Worker)."
+echo "Set ConnectionStrings:Default in user secrets."

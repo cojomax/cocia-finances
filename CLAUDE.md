@@ -39,8 +39,7 @@ All branch names will follow this format: `bc/{type}/{xxx}-{description}`, where
 - Each project gets its own `CLAUDE.md` for project-specific commands and conventions.
 
 ## Commands
-Local setup (`.env`, Postgres, user secrets): see `docs/local-setup.md`. Short version: `cp .env.example .env`, set `POSTGRES_PASSWORD`, `docker compose up -d`, `./scripts/dev-secrets.sh`.
-Other commands TBC: list install / dev / lint / typecheck / test commands here as projects take shape.
+TBC
 
 ## Workflow
 1. Non-trivial work starts in Plan Mode (or via the `planner` agent). Get approval before editing.

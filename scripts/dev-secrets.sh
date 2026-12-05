@@ -8,7 +8,7 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 env_file="$repo_root/.env"
 
 if [[ ! -f "$env_file" ]]; then
-  echo "No .env found. Run: cp .env.example .env  (then set POSTGRES_PASSWORD)" >&2
+  echo "No .env file found. Run: cp .env.example .env; then set POSTGRES_PASSWORD" >&2
   exit 1
 fi
 

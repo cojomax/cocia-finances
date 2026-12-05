@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Worker">
 
   <PropertyGroup>
-    <UserSecretsId>dotnet-Cocia.Worker-fa9c593f-46c7-40db-bafa-fb443afe600e</UserSecretsId>
+    <UserSecretsId>cocia-local-fa9c593f-46c7-40db-bafa-fb443afe600e</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

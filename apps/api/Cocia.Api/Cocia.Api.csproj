@@ -1,12 +1,22 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
+  <PropertyGroup>
+    <UserSecretsId>cocia-local-fa9c593f-46c7-40db-bafa-fb443afe600e</UserSecretsId>
+  </PropertyGroup>
+  
   <ItemGroup>
     <ProjectReference Include="..\..\..\libs\Cocia.Domain\Cocia.Domain.csproj" />
     <ProjectReference Include="..\..\..\libs\Cocia.Data\Cocia.Data.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
   <PropertyGroup>
-    
   </PropertyGroup>
 
 </Project>

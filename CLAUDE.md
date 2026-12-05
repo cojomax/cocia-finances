@@ -39,7 +39,7 @@ All branch names will follow this format: `bc/{type}/{xxx}-{description}`, where
 - Each project gets its own `CLAUDE.md` for project-specific commands and conventions.
 
 ## Commands
-TBC. Once projects exist, list install / dev / lint / typecheck / test commands here.
+TBC
 
 ## Workflow
 1. Non-trivial work starts in Plan Mode (or via the `planner` agent). Get approval before editing.

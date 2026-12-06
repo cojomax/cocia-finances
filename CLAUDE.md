@@ -35,6 +35,9 @@ All branch names will follow this format: `bc/{type}/{xxx}-{description}`, where
 - `{description}` should describe the work, very succinctly, using kebab case.
 - Example: `bc/chore/001-setup-docker`
 
+#### Creating a branch
+Never pick `{xxx}` by hand. Run `scripts/new-branch.sh <type> <description>` (e.g. `scripts/new-branch.sh docs readme`): it finds the highest number used for that type across local branches, remote branches and every GitHub PR (so deleted branches still count), then creates the next one. `-n` prints the name without creating it; `-l` lists the last number per type. Needs `gh` signed in.
+
 ## Layout
 - Repo root: shared Claude config (`.claude/`), this file, `docs/`.
 - Apps: `apps/web`, `apps/bff`, `apps/api`, `apps/worker`; infrastructure in `infra/`.

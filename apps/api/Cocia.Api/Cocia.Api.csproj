@@ -3,6 +3,12 @@
   <PropertyGroup>
     <UserSecretsId>cocia-local-fa9c593f-46c7-40db-bafa-fb443afe600e</UserSecretsId>
   </PropertyGroup>
+
+  <PropertyGroup>
+    <OpenApiGenerateDocuments>true</OpenApiGenerateDocuments>
+    <OpenApiDocumentsDirectory>$(MSBuildProjectDirectory)/../openapi</OpenApiDocumentsDirectory>
+    <OpenApiGenerateDocumentsOptions>--file-name cociaapi</OpenApiGenerateDocumentsOptions>
+  </PropertyGroup>
   
   <ItemGroup>
     <ProjectReference Include="..\..\..\libs\Cocia.Domain\Cocia.Domain.csproj" />
@@ -14,6 +20,10 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.ApiDescription.Server">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
     </PackageReference>
   </ItemGroup>
 

@@ -20,6 +20,10 @@ Read both (and `docs/plan.md`) before planning any feature.
 - External services: Finverse (banks), IBKR gateway (investments, v2), FX rates: Open Exchange Rates + Frankfurter/ECB (ADR-0007)
 Update this section (and add an ADR) as each choice is made.
 
+## Rules
+- Never read a .env file.
+- Always check with me before reading or using a password.
+
 ## Git Preferences
 
 ### Branching
@@ -56,4 +60,4 @@ TBC
 - Secrets: `dotnet user-secrets` locally, Azure Key Vault in production (managed identity). Never hard-code keys or commit env files.
 - UI follows the design system in `docs/design-system/` (README = rules, `tokens.json` = source of truth, `tokens.css` generated from it). Read its README before building UI. Browsable copy: https://claude.ai/artifact/NSv7scAqkJAVuMrooXjRYf
 - Backend slices (ADR-0009): one file per use case with a `Command`/`Query` record, a `Handler` class with a single `Handle(request, ct)` method, and `Map(RouteGroupBuilder)`. Endpoints stay thin: no business logic in lambdas. Handlers never call other handlers; shared logic goes in `Cocia.Domain`.
-- Small, focused PRs; one feature or fix each.
+- Small, focused PRs; one feature or fix each

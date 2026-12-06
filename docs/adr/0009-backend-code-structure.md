@@ -39,7 +39,7 @@ Mediator (MediatR-style request/handler dispatch):
   ```
 - **No mediator for now**, but every slice follows a **mediator-ready convention** so adding one later is mechanical:
   - one file per use case: a static class containing a `Command` or `Query` record, a `Handler` class with a single `Handle(request, CancellationToken)` method, and a `Map(RouteGroupBuilder)` method;
-  - `Handle` should be `internal sealed`.
+  - `Handler` should be `internal sealed`.
   - endpoints are thin: map HTTP input to the request, call the handler, map the result to HTTP. **No business logic in endpoint lambdas.**
   - handlers never call other handlers; shared logic goes in `Cocia.Domain` (or a shared service).
   - names show intent: `…Command` changes state, `…Query` reads (CQRS by convention).

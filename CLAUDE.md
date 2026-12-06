@@ -51,13 +51,20 @@ TBC
 3. Before opening a PR: run `code-reviewer`, and `security-reviewer` for anything touching money, auth, imports or personal data.
 4. Significant decisions get an ADR in `docs/adr/` (copy `0000-template.md`).
 
-## Conventions (proposed: edit freely)
+## Conventions
+
+### Code & Data
+
 - Money (ADR-0010): never floating point. C# `decimal`, Postgres `numeric(19,4)`, always via the strict `Money` type (no more decimals than the currency's ISO 4217 minor unit; round explicitly with `Money.Round`). Amounts stay in their original currency; USD is the reporting currency (ADR-0003). Convert and sum at full precision, round once at the end. Negative = money out of the account.
 - IDs: UUIDv7 (`Guid.CreateVersion7()`) for every table. Source IDs (e.g. Finverse's) are stored as `source_key` on raw rows, never used as keys.
 - Dates (ADR-0010): calendar dates (`posted_date`, `value_date`) are `DateOnly` / `date`; moments in time are `DateTimeOffset` / `timestamptz` in UTC. Never Postgres `timestamp` or `DateTime.Now`: inject `TimeProvider`. "Today" and month boundaries are computed in Africa/Johannesburg; convert to local time only for display.
+- Entity properties of type string (used by EF Core) should be assigned a max length. 
+
+### Practices
+
 - Imports: always keep the raw source payload (text, unparsed) and original files; canonical transactions must be rebuildable from them.
 - Real financial data never goes into fixtures, tests, logs, screenshots or commits. Use synthetic data.
-- Secrets: `dotnet user-secrets` locally, Azure Key Vault in production (managed identity). Never hard-code keys or commit env files.
+- Secrets: dotnet user secrets locally; Azure Key Vault in production (managed identity). Never hard-code keys or commit env files.
 - UI follows the design system in `docs/design-system/` (README = rules, `tokens.json` = source of truth, `tokens.css` generated from it). Read its README before building UI. Browsable copy: https://claude.ai/artifact/NSv7scAqkJAVuMrooXjRYf
 - Backend slices (ADR-0009): one file per use case with a `Command`/`Query` record, a `Handler` class with a single `Handle(request, ct)` method, and `Map(RouteGroupBuilder)`. Endpoints stay thin: no business logic in lambdas. Handlers never call other handlers; shared logic goes in `Cocia.Domain`.
 - Small, focused PRs; one feature or fix each

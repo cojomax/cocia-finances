@@ -46,3 +46,7 @@ dotnet user-secrets list --project apps/api/Cocia.Api
   │
   └──► scripts/dev-secrets.sh ──► user secrets ──► Solution projects
 ```
+
+## Next
+
+Apply database migrations: see [database-migrations.md](database-migrations.md).

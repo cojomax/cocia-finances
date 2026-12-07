@@ -53,7 +53,8 @@ This applies any pending migrations, fills the local database with synthetic dat
 
 - **Development only.** The API throws if `seed` is passed in any other environment. `dotnet run` uses the `http` launch profile, which sets `ASPNETCORE_ENVIRONMENT=Development`.
 - **Migrates first.** You can skip step 4, because seeding creates the database if needed and applies every pending migration. That includes one you've just added and may still want to change. If so, roll it back with `dotnet ef database update <PreviousMigration>` (same `--project`/`--startup-project` flags) before `migrations remove`.
-- **Safe to re-run.** If the database already has institutions, it skips seeding. To start over, drop the database and run `seed` again:
+- **`seed` must be the first argument** after `--`.
+- **Safe to re-run.** If the database already has institutions, it skips seeding and logs that it did. To start over, drop the database and run `seed` again:
 
   ```sh
   dotnet ef database drop --force \

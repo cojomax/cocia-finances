@@ -15,7 +15,7 @@ builder.Services.AddHealthChecks()
 
 var app = builder.Build();
 
-if (args.Contains("seed"))
+if (args.FirstOrDefault() == "seed")
 {
     if (!app.Environment.IsDevelopment())
     {
@@ -26,7 +26,16 @@ if (args.Contains("seed"))
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
     await db.Database.MigrateAsync();
-    await Seeder.SeedAsync(db, CancellationToken.None);
+    int inserted = await Seeder.SeedAsync(db, CancellationToken.None);
+
+    if (inserted > 0)
+    {
+        app.Logger.Seeded(inserted);
+    }
+    else
+    {
+        app.Logger.SeedSkipped();
+    }
 
     return;
 }

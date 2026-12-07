@@ -1,7 +1,9 @@
 using Cocia.Api;
+using Cocia.Api.Development;
 using Cocia.Api.Features.Institutions;
 using Cocia.Data;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.EntityFrameworkCore;
 
 var builder = AppHost.CreateBuilder(args);
 
@@ -12,6 +14,22 @@ builder.Services.AddHealthChecks()
     .AddDbContextCheck<AppDbContext>(name: "postgres", tags: ["ready"]);
 
 var app = builder.Build();
+
+if (args.Contains("seed"))
+{
+    if (!app.Environment.IsDevelopment())
+    {
+        throw new InvalidOperationException("Seeding is only allowed in Development.");
+    }
+
+    await using var scope = app.Services.CreateAsyncScope();
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+    await db.Database.MigrateAsync();
+    await Seeder.SeedAsync(db, CancellationToken.None);
+
+    return;
+}
 
 app.MapInstitutions();
 

@@ -39,6 +39,31 @@ Check it with:
 dotnet user-secrets list --project apps/api/Cocia.Api
 ```
 
+## 4. Apply migrations
+
+See [database-migrations.md](database-migrations.md).
+
+## 5. Seed sample data (optional)
+
+```sh
+dotnet run --project apps/api/Cocia.Api -- seed
+```
+
+This applies any pending migrations, fills the local database with synthetic data, then exits without starting the web server. The seed data lives in `apps/api/Cocia.Api/Development/Seeder.cs`.
+
+- **Development only.** The API throws if `seed` is passed in any other environment. `dotnet run` uses the `http` launch profile, which sets `ASPNETCORE_ENVIRONMENT=Development`.
+- **Migrates first.** You can skip step 4, because seeding creates the database if needed and applies every pending migration. That includes one you've just added and may still want to change. If so, roll it back with `dotnet ef database update <PreviousMigration>` (same `--project`/`--startup-project` flags) before `migrations remove`.
+- **`seed` must be the first argument** after `--`.
+- **Safe to re-run.** If the database already has institutions, it skips seeding and logs that it did. To start over, drop the database and run `seed` again:
+
+  ```sh
+  dotnet ef database drop --force \
+    --project libs/Cocia.Data \
+    --startup-project apps/api/Cocia.Api
+  ```
+
+Seed data must stay synthetic: never add real institution or account details.
+
 ## How configuration flows
 
 ```
@@ -46,7 +71,3 @@ dotnet user-secrets list --project apps/api/Cocia.Api
   │
   └──► scripts/dev-secrets.sh ──► user secrets ──► Solution projects
 ```
-
-## Next
-
-Apply database migrations: see [database-migrations.md](database-migrations.md).

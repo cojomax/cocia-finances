@@ -6,8 +6,8 @@ A privacy-first personal finance app for a household: insight into spending, inv
 
 ## Features
 
-- **Spending:** bank sync via Finverse, CSV and PDF statement imports, editable categorisation, trends, search and filtering.
-- **Investments:** holdings and performance from Interactive Brokers (planned).
+- **Spending:** bank sync via third-party data aggregator, CSV and PDF statement imports, editable categorisation, trends, search and filtering.
+- **Investments:** holdings and performance .
 - **Estate:** assets, liabilities and net worth.
 - **Planning:** goals, projections and retirement scenarios.
 - **Household:** every account has an owner; everything can be filtered by person and account.

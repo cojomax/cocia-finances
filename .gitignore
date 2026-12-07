@@ -7,6 +7,10 @@
 
 # Claude Code (personal settings)
 .claude/settings.local.json
+.claude/worktrees/
+
+# Cojomax
+.cojomax/
 
 # OS / editors
 .DS_Store

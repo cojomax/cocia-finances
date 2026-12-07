@@ -11,6 +11,8 @@ Read both (and `docs/plan.md`) before planning any feature.
 - Web server: ASP.NET Core BFF (.NET 10): serves the SPA, owns the session, proxies to the API, SignalR (ADR-0002)
 - Backend: ASP.NET Core API (.NET 10) + .NET Worker Service for syncs and scheduled jobs (ADR-0002)
 - Backend structure: minimal APIs, vertical slices in apps, pure domain/shared code in `libs/`, no mediator (mediator-ready handlers) (ADR-0009)
+- Frontend tooling: pnpm (pinned via `packageManager` in `apps/web/package.json`); commit `pnpm-lock.yaml` only, never `package-lock.json`
+- API contract: built-in OpenAPI document generated at build time to `apps/api/openapi/Cocia.Api.json` (committed); Orval generates TS types + TanStack Query hooks; Scalar in Development (ADR-0011)
 - Database: PostgreSQL via EF Core (migrations from day one)
 - Testing: xUnit v3, Testcontainers, Vitest, Playwright
 - Containers: Docker (Compose locally)
@@ -67,4 +69,5 @@ TBC
 - Secrets: dotnet user secrets locally; Azure Key Vault in production (managed identity). Never hard-code keys or commit env files.
 - UI follows the design system in `docs/design-system/` (README = rules, `tokens.json` = source of truth, `tokens.css` generated from it). Read its README before building UI. Browsable copy: https://claude.ai/artifact/NSv7scAqkJAVuMrooXjRYf
 - Backend slices (ADR-0009): one file per use case with a `Command`/`Query` record, a `Handler` class with a single `Handle(request, ct)` method, and `Map(RouteGroupBuilder)`. Endpoints stay thin: no business logic in lambdas. Handlers never call other handlers; shared logic goes in `Cocia.Domain`.
+- API endpoints (ADR-0011): `.WithName("<UseCase>")`, `TypedResults`, a `Response` record per slice (never return entities), `.WithTags` per area, enums as strings. Commit the regenerated `apps/api/openapi/Cocia.Api.json` with any API change. Never edit `apps/web/src/api/generated/`; run `pnpm gen:api`.
 - Small, focused PRs; one feature or fix each

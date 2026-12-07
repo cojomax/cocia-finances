@@ -11,6 +11,7 @@ Read both (and `docs/plan.md`) before planning any feature.
 - Web server: ASP.NET Core BFF (.NET 10): serves the SPA, owns the session, proxies to the API, SignalR (ADR-0002)
 - Backend: ASP.NET Core API (.NET 10) + .NET Worker Service for syncs and scheduled jobs (ADR-0002)
 - Backend structure: minimal APIs, vertical slices in apps, pure domain/shared code in `libs/`, no mediator (mediator-ready handlers) (ADR-0009)
+- Frontend tooling: pnpm (pinned via `packageManager` in `apps/web/package.json`); commit `pnpm-lock.yaml` only, never `package-lock.json`
 - Database: PostgreSQL via EF Core (migrations from day one)
 - Testing: xUnit v3, Testcontainers, Vitest, Playwright
 - Containers: Docker (Compose locally)

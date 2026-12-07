@@ -35,7 +35,7 @@ Charts:
 - **Money in the UI:** amounts arrive from the API as integer minor units + ISO 4217 code; the browser does no currency conversion or arithmetic. One `Money` component formats with `Intl.NumberFormat`. Charts convert minor units to numbers only to plot them.
 
 ## Consequences
-- We own the component code: upgrade by re-running the shadcn CLI and reviewing diffs, not `npm update`.
+- We own the component code: upgrade by re-running the shadcn CLI and reviewing diffs, not `pnpm update`.
 - Tailwind is required in `apps/web`.
 - Recharts adds bundle size; acceptable for a signed-in app.
 - Revisit AG Grid if spreadsheet-style bulk editing becomes a need; revisit TanStack Charts once it has matured.

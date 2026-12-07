@@ -2,7 +2,7 @@
 # PostToolUse hook: runs after Claude edits a file and checks the project that
 # file belongs to. Exit 2 sends the output back to Claude so it fixes the problem.
 #
-#   .ts/.tsx/.js/.jsx/.mjs/.cjs/.css/.json  -> nearest package.json: npm lint + typecheck
+#   .ts/.tsx/.js/.jsx/.mjs/.cjs/.css/.json  -> nearest package.json: lint + typecheck (pnpm; npm fallback)
 #   .cs/.csproj/.props/.targets             -> nearest .csproj: dotnet build + dotnet format
 #   .tf/.tfvars.example                     -> terraform fmt -check (+ validate if initialised)
 #
@@ -40,10 +40,14 @@ fail() {  # $1 = project dir, $2 = output
 case "$file" in
   *.ts|*.tsx|*.js|*.jsx|*.mjs|*.cjs|*.css|*.json)
     dir=$(find_up package.json) || exit 0
-    command -v npm >/dev/null 2>&1 || exit 0
     cd "$dir" || exit 0
-    out=$( { npm run --silent --if-present lint && npm run --silent --if-present typecheck; } 2>&1 ) \
-      || fail "$dir" "$out"
+    if command -v pnpm >/dev/null 2>&1 && { [ -f pnpm-lock.yaml ] || grep -q '"packageManager": *"pnpm' package.json; }; then
+      out=$( { pnpm --silent run --if-present lint && pnpm --silent run --if-present typecheck; } 2>&1 ) \
+        || fail "$dir" "$out"
+    elif command -v npm >/dev/null 2>&1; then
+      out=$( { npm run --silent --if-present lint && npm run --silent --if-present typecheck; } 2>&1 ) \
+        || fail "$dir" "$out"
+    fi
     ;;
 
   *.cs|*.csproj|*.props|*.targets)

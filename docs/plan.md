@@ -23,7 +23,7 @@ Get one request flowing through every layer (React → BFF → API → Postgres)
 
 Hosting: **Azure** (ADR-0005), Container Apps + managed PostgreSQL + Key Vault + ACR, using managed identities; provisioned with **Terraform** (ADR-0006). Only the BFF is public.
 
-Contracts: the TypeScript client is generated from the API's OpenAPI spec (Kiota or NSwag), so types can't drift between C# and TS.
+Contracts: the API's OpenAPI document is generated at build time and committed; Orval generates TypeScript types and TanStack Query hooks from it, so types can't drift between C# and TS (ADR-0011).
 
 ## v1 definition of done
 - Finverse bank sync running in the worker, with token refresh and a "reconnect bank" state in the UI.
@@ -64,7 +64,7 @@ Everything else is v2+.
 - [ ] GitHub Actions (infra): fmt/validate/plan on PR (plan as PR comment), apply on merge with environment approval.
 - [ ] Switch `main` to PRs only, with required status checks (once CI and AI review exist).
 - [ ] AI review on every PR: Claude Code GitHub Action using the `code-reviewer` / `security-reviewer` agent prompts.
-- [ ] Generated TS client from OpenAPI wired into CI.
+- [ ] CI: fail if the committed OpenAPI document is out of date; web job runs `gen:api` (Orval) before typecheck (ADR-0011).
 
 ### Phase 2: Auth and security
 - [ ] OIDC + MFA (Keycloak self-hosted, or Entra ID/Auth0). Tokens stay in the BFF; browser gets an HTTP-only cookie.

@@ -7,6 +7,10 @@
 
 # Claude Code (personal settings)
 .claude/settings.local.json
+.claude/worktrees/
+
+# Cojomax
+.cojomax/
 
 # OS / editors
 .DS_Store
@@ -48,3 +52,12 @@ override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
+
+# Generated API client (regenerate with `npm run gen:api`, ADR-0011)
+apps/web/src/api/generated/
+
+# Claude Code worktrees
+.claude/worktrees/
+
+# pnpm only (ADR-0011 / CLAUDE.md): never commit an npm lockfile
+package-lock.json

@@ -5,6 +5,19 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>web</title>
+    <script>
+      // Theme: saved choice ("light" | "dark") from Settings, else follow the device. Runs before paint to avoid a flash.
+      (function () {
+        const media = window.matchMedia('(prefers-color-scheme: dark)');
+        function apply() {
+          const saved = localStorage.getItem('theme');
+          const dark = saved ? saved === 'dark' : media.matches;
+          document.documentElement.classList.toggle('dark', dark);
+        }
+        apply();
+        media.addEventListener('change', apply);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

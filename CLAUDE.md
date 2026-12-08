@@ -28,14 +28,21 @@ Update this section (and add an ADR) as each choice is made.
 
 ## Git Preferences
 
-### Branching
+### Branches
+
 #### Naming
+
 There are no feature number or bug tickets, so an alternative strategy will be used for now:
 All branch names will follow this format: `bc/{type}/{xxx}-{description}`, where
 - `{type}` is 'chore', 'bug', or another conventional commit type.
 - `{xxx}` is a three-digit number starting from 001, per type.
 - `{description}` should describe the work, very succinctly, using kebab case.
 - Example: `bc/chore/001-setup-docker`
+
+### Pull Requests
+- Only I am allowed to merge branches into `main`. You may create pull requests and review mine.
+- Title: use a conventional commit prefix followed by a description of the task. e.g. `chore: add first migration` and `docs: add README`.
+
 
 ## Layout
 - Repo root: shared Claude config (`.claude/`), this file, `docs/`.
@@ -45,7 +52,7 @@ All branch names will follow this format: `bc/{type}/{xxx}-{description}`, where
 - Each project gets its own `CLAUDE.md` for project-specific commands and conventions.
 
 ## Commands
-TBC
+Create Pull Request: `gh pr create --base main --head <branch-name> --title <title>`
 
 ## Workflow
 1. Non-trivial work starts in Plan Mode (or via the `planner` agent). Get approval before editing.

@@ -33,7 +33,7 @@ Client generator:
 
 **Client**
 - **Orval** in `apps/web`, configured in `orval.config.ts`, reads `../api/openapi/Cocia.Api.json`.
-- Generates TypeScript types + **TanStack Query hooks** into `src/api/generated/` (one file per tag). Generated code is **not committed** and never edited by hand; `pnpm gen:api` regenerates it, and `predev` / `prebuild` / `pretypecheck` scripts run it automatically.
+- Generates TypeScript types + **TanStack Query hooks** into `src/api/generated/` (one file per tag). Generated code is **not committed** and never edited by hand; `pnpm gen:api` regenerates it; the `dev` and `build` scripts run it first (chained explicitly, not via pre-scripts), and CI runs it before typecheck.
 - A custom fetch mutator (`src/api/client.ts`) sends requests to the BFF (`/api` base path, same-origin cookies), and is the one place for error handling.
 
 **CI**

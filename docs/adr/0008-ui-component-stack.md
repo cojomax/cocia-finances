@@ -39,4 +39,4 @@ Charts:
 - Tailwind is required in `apps/web`.
 - Recharts adds bundle size; acceptable for a signed-in app.
 - Revisit AG Grid if spreadsheet-style bulk editing becomes a need; revisit TanStack Charts once it has matured.
-- Still to decide (separate short ADRs or notes here): forms (shadcn assumes react-hook-form + zod), router (TanStack Router or React Router), and the OpenAPI client generator (Kiota/NSwag in `plan.md`, or Orval / Hey API, which generate TanStack Query hooks).
+- Still to decide (separate short ADRs or notes here): forms (shadcn assumes react-hook-form + zod), router (TanStack Router or React Router), and the OpenAPI client generator (decided: Orval, ADR-0011).

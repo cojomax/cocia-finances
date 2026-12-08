@@ -11,7 +11,7 @@
 2. React + Vite + TypeScript: pros: the most widely used frontend library; the learning goal; large ecosystem. cons: more choices to make (routing, data fetching, state, forms).
 
 ## Decision
-React with Vite and TypeScript. TanStack Query for server state; a small library (Zustand) or React context for client-only state. TypeScript API client generated from the API's OpenAPI spec.
+React with Vite and TypeScript. TanStack Query for server state; a small library (Zustand) or React context for client-only state. TypeScript API client generated from the API's OpenAPI spec (Orval, ADR-0011).
 
 ## Consequences
 - Slower start while learning React idioms.

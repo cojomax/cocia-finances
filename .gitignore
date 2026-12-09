@@ -62,3 +62,6 @@ apps/web/src/api/generated/
 
 # pnpm only (ADR-0011 / CLAUDE.md): never commit an npm lockfile
 package-lock.json
+
+# Local publish output (dotnet publish -o out/...)
+out/

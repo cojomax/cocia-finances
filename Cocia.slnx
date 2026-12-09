@@ -10,6 +10,7 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Cocia.Api.Tests/Cocia.Api.Tests.csproj" />
+    <Project Path="tests/Cocia.Bff.Tests/Cocia.Bff.Tests.csproj" />
     <Project Path="tests/Cocia.Data.Tests/Cocia.Data.Tests.csproj" />
     <Project Path="tests/Cocia.Domain.Tests/Cocia.Domain.Tests.csproj" />
   </Folder>

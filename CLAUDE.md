@@ -43,7 +43,6 @@ All branch names will follow this format: `bc/{type}/{xxx}-{description}`, where
 - Only I am allowed to merge branches into `main`. You may create pull requests and review mine.
 - Title: use a conventional commit prefix followed by a description of the task. e.g. `chore: add first migration` and `docs: add README`.
 
-
 ## Layout
 - Repo root: shared Claude config (`.claude/`), this file, `docs/`.
 - Apps: `apps/web`, `apps/bff`, `apps/api`, `apps/worker`; infrastructure in `infra/`.
@@ -76,4 +75,4 @@ Create Pull Request: `gh pr create --base main --head <branch-name> --title <tit
 - Secrets: dotnet user secrets locally; Azure Key Vault in production (managed identity). Never hard-code keys or commit env files.
 - UI follows the design system in `docs/design-system/` (README = rules, `tokens.json` = source of truth, `tokens.css` generated from it). Read its README before building UI. Browsable copy: https://claude.ai/artifact/NSv7scAqkJAVuMrooXjRYf
 - Backend slices (ADR-0009): one file per use case with a `Command`/`Query` record, a `Handler` class with a single `Handle(request, ct)` method, and `Map(RouteGroupBuilder)`. Endpoints stay thin: no business logic in lambdas. Handlers never call other handlers; shared logic goes in `Cocia.Domain`.
-- Small, focused PRs; one feature or fix each
+- Small, focused PRs; one feature or fix each.

@@ -53,7 +53,7 @@ Everything else is v2+.
 - [ ] ADRs still to write: auth provider, worker→BFF messaging.
 
 ### Phase 1: Walking skeleton
-- [ ] React page → BFF → API → Postgres "hello" round trip.
+- [x] React page → BFF → API → Postgres "hello" round trip (locally: Vite → BFF via YARP → API).
 - [ ] EF Core with migrations from day one.
 - [ ] Multi-stage Dockerfile per service; `docker-compose.yml` for local development.
 - [ ] Azure: free account, subscription, budget + cost alert.

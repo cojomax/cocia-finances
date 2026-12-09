@@ -12,13 +12,13 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      // Dev stand-in for the BFF (ADR-0002/0011): the SPA calls same-origin /api/*,
-      // which is forwarded to Cocia.Api (launchSettings "http" profile) with the prefix stripped.
-      // Once the BFF proxies via YARP, point this at the BFF and drop the rewrite.
+      // The SPA only ever calls same-origin /api/*. In dev, Vite hands it to the BFF
+      // (Cocia.Bff launchSettings "http" profile), which strips the prefix and proxies
+      // to Cocia.Api (ADR-0002/0011). The web app never knows the API's address.
+      // Host is kept as the Vite origin (no changeOrigin), so the BFF builds URLs
+      // (e.g. OIDC redirect URIs later) for the origin the browser is actually on.
       "/api": {
-        target: "http://localhost:5077",
-        changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api/, ""),
+        target: "http://localhost:5018",
       },
     },
   },

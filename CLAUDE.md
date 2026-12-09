@@ -7,7 +7,7 @@ POCs exist for CSV import, PDF parsing (PdfPig) and Finverse; main projects not 
 Read both (and `docs/plan.md`) before planning any feature.
 
 ## Stack
-- Frontend: React + Vite + TypeScript; TanStack Query for server state (ADR-0001). UI: shadcn/ui + Tailwind, tables via TanStack Table (shadcn Data Table), charts via shadcn charts (Recharts); screens use our wrapper components (ADR-0008)
+- Frontend: React + Vite + TypeScript; TanStack Query for server state (ADR-0001). UI: shadcn/ui (Base UI primitives) + Tailwind, tables via TanStack Table (shadcn Data Table), charts via shadcn charts (Recharts); screens use our wrapper components (ADR-0008)
 - Web server: ASP.NET Core BFF (.NET 10): serves the SPA, owns the session, proxies to the API, SignalR (ADR-0002)
 - Backend: ASP.NET Core API (.NET 10) + .NET Worker Service for syncs and scheduled jobs (ADR-0002)
 - Backend structure: minimal APIs, vertical slices in apps, pure domain/shared code in `libs/`, no mediator (mediator-ready handlers) (ADR-0009)

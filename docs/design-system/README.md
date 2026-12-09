@@ -128,7 +128,7 @@ Teal is the brand. The rest of the palette is warm neutral, with two signal hues
 
 ## Accessibility
 
-- Use real elements: `button`, `a`, `label` + `input`, `table`. Use shadcn's Radix primitives for menus, dialogs and tabs so keyboard handling and ARIA come built in.
+- Use real elements: `button`, `a`, `label` + `input`, `table`. Use shadcn's Base UI primitives for menus, dialogs and tabs so keyboard handling and ARIA come built in.
 - A visible focus ring (`ring`, 2px, offset 2px) on every interactive element.
 - Contrast as in Colour, in both themes.
 - Amounts are read in full by screen readers: "minus 1,240 dollars 50 cents", not just a red colour.

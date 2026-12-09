@@ -40,5 +40,6 @@ Browser → Vite (`pnpm dev`, :5173, HMR) → BFF (:5018) → Cocia.Api (:5077).
   - require an anti-CSRF header (e.g. `X-CSRF: 1`) on `/api/*`, plus a `SameSite` session cookie.
 - BFF → API service-to-service auth (ADR-0002 consequences).
 - Before the first Azure deploy: `UseForwardedHeaders` (`XForwardedFor | XForwardedProto`, known networks limited to the ACA environment), a concrete `AllowedHosts`, and security headers (HSTS, CSP, `nosniff`, `frame-ancestors`, `Referrer-Policy`). Don't ship source maps in `wwwroot`.
+  - **`AllowedHosts` vs health probes:** host filtering runs before every endpoint, `/health/live` included. ACA probes call the container directly, so their `Host` is the container IP/name, not the public hostname; with a strict `AllowedHosts` they get 400 and ACA restarts the app. Set a `Host` header on the probe (ACA probes support custom headers) or list the probe's host. Same for Compose: a container calling the BFF by service name sends `Host: bff`.
 - SignalR hub.
 - Narrowing which API paths are exposed: today everything under `/api/*` is forwarded, including the API's `/health/*` and, in Development, `/openapi`.

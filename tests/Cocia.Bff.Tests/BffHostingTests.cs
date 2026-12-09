@@ -5,8 +5,16 @@ namespace Cocia.Bff.Tests;
 
 public sealed class BffHostingTests : IDisposable
 {
-    // A loopback port that was just released: every proxied call is refused immediately.
-    private readonly BffFactory _factory = new(ClosedLoopbackAddress());
+    // A loopback port that is bound but never listening: it stays reserved for this class
+    // (no parallel test can be given it), and every proxied call to it is refused immediately.
+    private readonly Socket _unreachableApi = BindWithoutListening();
+    private readonly BffFactory _factory;
+
+    public BffHostingTests()
+    {
+        int port = ((IPEndPoint)_unreachableApi.LocalEndPoint!).Port;
+        _factory = new BffFactory(new Uri($"http://127.0.0.1:{port}"));
+    }
 
     [Theory]
     [InlineData("/")]
@@ -98,14 +106,16 @@ public sealed class BffHostingTests : IDisposable
         Assert.Contains("No address found for destination", exception.ToString(), StringComparison.Ordinal);
     }
 
-    public void Dispose() => _factory.Dispose();
-
-    private static Uri ClosedLoopbackAddress()
+    public void Dispose()
     {
-        using var listener = new TcpListener(IPAddress.Loopback, 0);
-        listener.Start();
-        int port = ((IPEndPoint)listener.LocalEndpoint).Port;
-        listener.Stop();
-        return new Uri($"http://127.0.0.1:{port}");
+        _factory.Dispose();
+        _unreachableApi.Dispose();
+    }
+
+    private static Socket BindWithoutListening()
+    {
+        var socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
+        socket.Bind(new IPEndPoint(IPAddress.Loopback, 0));
+        return socket;
     }
 }

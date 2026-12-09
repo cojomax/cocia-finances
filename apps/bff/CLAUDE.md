@@ -29,6 +29,8 @@ ASP.NET Core Backend-for-Frontend (.NET 10, ADR-0002). The only public service: 
 ## Local development
 Browser → Vite (`pnpm dev`, :5173, HMR) → BFF (:5018) → Cocia.Api (:5077). Vite proxies `/api` to the BFF unchanged, keeping the browser's `Host` (no `changeOrigin`); the BFF strips the prefix. The web app never knows the API's address.
 
+`AllowedHosts` in Development is localhost-only, and Vite forwards the browser's `Host`. So opening the dev server from another device (`pnpm dev --host`, then `http://192.168.x.x:5173`) gets 400 on every `/api` call. When you need that, add the host for your machine only, without committing it: e.g. `dotnet user-secrets set AllowedHosts "localhost;127.0.0.1;[::1];192.168.x.x" --project apps/bff/Cocia.Bff` (needs a `UserSecretsId` on the project), or the env var `AllowedHosts=...` when running the BFF.
+
 ## Logging
 `Yarp` logs at Warning: at Information it logs every proxied URL including the query string, which will carry financial filter values (no financial data in logs).
 

@@ -31,7 +31,9 @@ ASP.NET Core Backend-for-Frontend (.NET 10, ADR-0002). The only public service: 
 `dotnet publish` runs the `PublishWebApp` target in `Cocia.Bff.csproj`: `pnpm install --frozen-lockfile` and `pnpm build` in `apps/web`, then publishes `apps/web/dist/**` as `wwwroot/**` (source maps excluded). `dotnet build` / `dotnet run` never build the web app.
 - Publish fails if the web build fails or produces no `index.html`.
 - The project's own `wwwroot/` is never published (it may hold a stale build): the output's `wwwroot/` comes only from the web build.
-- `-p:SkipWebBuild=true` publishes without the SPA (no `wwwroot/` in the output). For a Dockerfile that builds the web app in a Node stage and copies `dist` into `/app/wwwroot` itself, so the .NET SDK image needs no Node.
+- Every publish runs `pnpm install` and the full web build (no incremental check), so it touches your `apps/web/node_modules` and regenerates `src/api/generated`.
+- `-p:SkipWebBuild=true` publishes without the SPA (no `wwwroot/` in the output). Use it in a Dockerfile that builds the web app in a Node stage and copies `dist` into `/app/wwwroot`, so the .NET SDK image needs no Node.
+- Anywhere that publishes with the web build (CI runner, Docker Node stage) needs Node 26+, the pinned pnpm (corepack or `pnpm/action-setup`), and `apps/api/openapi/cociafin.json`: `pnpm build` runs `gen:api` first, so a Docker build context needs `apps/api/openapi/`, not just `apps/web`.
 
 Run the published build locally (from its own folder: the content root, and so `wwwroot`, is the working directory, not the DLL's folder):
 ```sh
@@ -41,7 +43,7 @@ ReverseProxy__Clusters__api__Destinations__default__Address=http://localhost:507
 ASPNETCORE_URLS=http://localhost:5018 \
   dotnet Cocia.Bff.dll
 ```
-`wwwroot` must exist when the BFF starts: files added afterwards are not picked up until a restart.
+`wwwroot` must exist when the BFF starts; if it's missing, no static files (and no SPA fallback) are served until a restart.
 
 ## Local development
 Browser → Vite (`pnpm dev`, :5173, HMR) → BFF (:5018) → Cocia.Api (:5077). Vite proxies `/api` to the BFF unchanged, keeping the browser's `Host` (no `changeOrigin`); the BFF strips the prefix. The web app never knows the API's address.

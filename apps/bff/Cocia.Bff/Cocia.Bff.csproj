@@ -15,7 +15,9 @@
 
   <ItemGroup>
     <!-- The project's own wwwroot/ (gitignored) is never published: it may hold a stale build.
-         The output's wwwroot/ comes only from the web build below. -->
+         The output's wwwroot/ comes only from the web build below.
+         Removing it from Content is enough: the Web SDK's _IncludePrePublishGeneratedContent
+         re-adds wwwroot/** minus @(_ContentIncludedByDefault), which is captured from Content. -->
     <Content Remove="wwwroot/**" />
   </ItemGroup>
 

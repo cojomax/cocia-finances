@@ -64,4 +64,4 @@ apps/web/src/api/generated/
 package-lock.json
 
 # Local publish output (dotnet publish -o out/...)
-out/
+/out/

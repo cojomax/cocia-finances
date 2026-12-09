@@ -12,7 +12,7 @@ Read both (and `docs/plan.md`) before planning any feature.
 - Backend: ASP.NET Core API (.NET 10) + .NET Worker Service for syncs and scheduled jobs (ADR-0002)
 - Backend structure: minimal APIs, vertical slices in apps, pure domain/shared code in `libs/`, no mediator (mediator-ready handlers) (ADR-0009)
 - Frontend tooling: pnpm (pinned via `packageManager` in `apps/web/package.json`); commit `pnpm-lock.yaml` only, never `package-lock.json`
-- API contract: built-in OpenAPI document generated at build time to `apps/api/openapi/Cocia.Api.json` (committed); Orval generates TS types + TanStack Query hooks; Scalar in Development (ADR-0011)
+- API contract: built-in OpenAPI document generated at build time to `apps/api/openapi/cociafin.json` (committed); Orval generates TS types + TanStack Query hooks; Scalar in Development (ADR-0011)
 - Database: PostgreSQL via EF Core (migrations from day one)
 - Testing: xUnit v3, Testcontainers, Vitest, Playwright
 - Containers: Docker (Compose locally)

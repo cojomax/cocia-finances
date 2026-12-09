@@ -20,7 +20,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Response"
+                    "$ref": "#/components/schemas/ListInstitutionsResponse"
                   }
                 }
               }
@@ -51,7 +51,7 @@
   },
   "components": {
     "schemas": {
-      "Response": {
+      "ListInstitutionsResponse": {
         "required": [
           "id",
           "name",

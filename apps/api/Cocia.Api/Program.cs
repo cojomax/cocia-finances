@@ -3,11 +3,20 @@ using Cocia.Api.Development;
 using Cocia.Api.Features.Institutions;
 using Cocia.Data;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.AspNetCore.OpenApi;
 using Microsoft.EntityFrameworkCore;
 
 var builder = AppHost.CreateBuilder(args);
 
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi(options =>
+{
+    // Slice types are nested (<Feature>.Response); prefix the declaring type so
+    // schema names are unique and readable in the client (<Feature>Response).
+    options.CreateSchemaReferenceId = type =>
+        type.Type.DeclaringType is { } outer
+            ? $"{outer.Name}{type.Type.Name}"
+            : OpenApiOptions.CreateDefaultSchemaReferenceId(type);
+});
 builder.Services.AddInstitutions();
 
 builder.Services.AddHealthChecks()

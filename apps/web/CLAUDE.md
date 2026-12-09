@@ -27,7 +27,8 @@ Run from `apps/web`. Requires Node 26+ (`engines` in `package.json`) and pnpm.
 - Everything type-level stays fine: `interface`, `type`, generics, `satisfies`, `as const`, `import type`, field modifiers (`private`, `readonly`).
 
 ## Code Conventions
-- Formatting is owned by oxfmt (`.oxfmtrc.json`): semicolons, double quotes (template literals where interpolating). Run `pnpm format` rather than hand-formatting; `pnpm check` fails on unformatted files. Markdown is not formatted.
+- Formatting is owned by oxfmt (`.oxfmtrc.json`): semicolons, double quotes. Run `pnpm format` rather than hand-formatting; `pnpm check` fails on unformatted files. Markdown is not formatted.
+- Use template literals for interpolation, not string concatenation (not enforced by tooling).
 - `src/api/generated/` is Orval output: gitignored, never edited by hand, excluded from formatting. Change the API contract instead and run `pnpm gen:api`.
 - Fetch server data through the generated `use…` hooks (TanStack Query). Call `apiFetch` (`src/api/client.ts`) only as Orval's mutator, never directly from components.
 - Import from `src` via the `@/` alias, not long relative paths.

@@ -8,14 +8,14 @@
     <script>
       // Theme: saved choice ("light" | "dark") from Settings, else follow the device. Runs before paint to avoid a flash.
       (function () {
-        const media = window.matchMedia('(prefers-color-scheme: dark)');
+        const media = window.matchMedia("(prefers-color-scheme: dark)");
         function apply() {
-          const saved = localStorage.getItem('theme');
-          const dark = saved ? saved === 'dark' : media.matches;
-          document.documentElement.classList.toggle('dark', dark);
+          const saved = localStorage.getItem("theme");
+          const dark = saved ? saved === "dark" : media.matches;
+          document.documentElement.classList.toggle("dark", dark);
         }
         apply();
-        media.addEventListener('change', apply);
+        media.addEventListener("change", apply);
       })();
     </script>
   </head>

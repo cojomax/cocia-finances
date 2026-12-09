@@ -20,7 +20,7 @@ Client generator:
 ## Decision
 **Document**
 - `Microsoft.AspNetCore.OpenApi` in `Cocia.Api`: `AddOpenApi()` + `MapOpenApi()` (runtime document at `/openapi/v1.json`).
-- **Generated at build time** with `Microsoft.Extensions.ApiDescription.Server` (`PrivateAssets="all"`) into `apps/api/openapi/Cocia.Api.json` (`OpenApiGenerateDocuments`, `OpenApiDocumentsDirectory`). **This file is committed**: PRs show API changes as a diff, and the frontend generates from it without a running API.
+- **Generated at build time** with `Microsoft.Extensions.ApiDescription.Server` (`PrivateAssets="all"`) into `apps/api/openapi/cociafin.json` (`OpenApiGenerateDocuments`, `OpenApiDocumentsDirectory`). **This file is committed**: PRs show API changes as a diff, and the frontend generates from it without a running API.
 - **Scalar** (`Scalar.AspNetCore`) as the interactive API reference, **Development only**.
 - Startup code must not touch the database during document generation (no seeding or migrations on normal startup; see `seed` command).
 
@@ -32,12 +32,12 @@ Client generator:
 - Enums serialise as strings (configured once in JSON options).
 
 **Client**
-- **Orval** in `apps/web`, configured in `orval.config.ts`, reads `../api/openapi/Cocia.Api.json`.
-- Generates TypeScript types + **TanStack Query hooks** into `src/api/generated/` (one file per tag). Generated code is **not committed** and never edited by hand; `pnpm gen:api` regenerates it, and `predev` / `prebuild` / `pretypecheck` scripts run it automatically.
+- **Orval** in `apps/web`, configured in `orval.config.ts`, reads `../api/openapi/cociafin.json`.
+- Generates TypeScript types + **TanStack Query hooks** into `src/api/generated/` (one file per tag). Generated code is **not committed** and never edited by hand; `pnpm gen:api` regenerates it; the `dev` and `build` scripts run it first (chained explicitly, not via pre-scripts), and CI runs it before typecheck.
 - A custom fetch mutator (`src/api/client.ts`) sends requests to the BFF (`/api` base path, same-origin cookies), and is the one place for error handling.
 
 **CI**
-- After `dotnet build`, fail if `apps/api/openapi/Cocia.Api.json` differs from the committed file (the document was not regenerated).
+- After `dotnet build`, fail if `apps/api/openapi/cociafin.json` differs from the committed file (the document was not regenerated).
 - The web job runs `gen:api` before lint, typecheck and test, so an incompatible API change fails the frontend build.
 
 ## Consequences

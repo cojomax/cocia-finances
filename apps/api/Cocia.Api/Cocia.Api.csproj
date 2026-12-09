@@ -7,9 +7,9 @@
   <PropertyGroup>
     <OpenApiGenerateDocuments>true</OpenApiGenerateDocuments>
     <OpenApiDocumentsDirectory>$(MSBuildProjectDirectory)/../openapi</OpenApiDocumentsDirectory>
-    <OpenApiGenerateDocumentsOptions>--file-name cociaapi</OpenApiGenerateDocumentsOptions>
+    <OpenApiGenerateDocumentsOptions>--file-name cociafin</OpenApiGenerateDocumentsOptions>
   </PropertyGroup>
-  
+
   <ItemGroup>
     <ProjectReference Include="..\..\..\libs\Cocia.Domain\Cocia.Domain.csproj" />
     <ProjectReference Include="..\..\..\libs\Cocia.Data\Cocia.Data.csproj" />

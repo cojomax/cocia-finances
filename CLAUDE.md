@@ -7,12 +7,12 @@ POCs exist for CSV import, PDF parsing (PdfPig) and Finverse; main projects not 
 Read both (and `docs/plan.md`) before planning any feature.
 
 ## Stack
-- Frontend: React + Vite + TypeScript; TanStack Query for server state (ADR-0001). UI: shadcn/ui + Tailwind, tables via TanStack Table (shadcn Data Table), charts via shadcn charts (Recharts); screens use our wrapper components (ADR-0008)
+- Frontend: React + Vite + TypeScript; TanStack Query for server state (ADR-0001). UI: shadcn/ui (Base UI primitives) + Tailwind, tables via TanStack Table (shadcn Data Table), charts via shadcn charts (Recharts); screens use our wrapper components (ADR-0008)
 - Web server: ASP.NET Core BFF (.NET 10): serves the SPA, owns the session, proxies to the API, SignalR (ADR-0002)
 - Backend: ASP.NET Core API (.NET 10) + .NET Worker Service for syncs and scheduled jobs (ADR-0002)
 - Backend structure: minimal APIs, vertical slices in apps, pure domain/shared code in `libs/`, no mediator (mediator-ready handlers) (ADR-0009)
 - Frontend tooling: pnpm (pinned via `packageManager` in `apps/web/package.json`); commit `pnpm-lock.yaml` only, never `package-lock.json`
-- API contract: built-in OpenAPI document generated at build time to `apps/api/openapi/Cocia.Api.json` (committed); Orval generates TS types + TanStack Query hooks; Scalar in Development (ADR-0011)
+- API contract: built-in OpenAPI document generated at build time to `apps/api/openapi/cociafin.json` (committed); Orval generates TS types + TanStack Query hooks; Scalar in Development (ADR-0011)
 - Database: PostgreSQL via EF Core (migrations from day one)
 - Testing: xUnit v3, Testcontainers, Vitest, Playwright
 - Containers: Docker (Compose locally)
@@ -28,14 +28,21 @@ Update this section (and add an ADR) as each choice is made.
 
 ## Git Preferences
 
-### Branching
+### Branches
+
 #### Naming
+
 There are no feature number or bug tickets, so an alternative strategy will be used for now:
 All branch names will follow this format: `bc/{type}/{xxx}-{description}`, where
 - `{type}` is 'chore', 'bug', or another conventional commit type.
 - `{xxx}` is a three-digit number starting from 001, per type.
 - `{description}` should describe the work, very succinctly, using kebab case.
 - Example: `bc/chore/001-setup-docker`
+
+### Pull Requests
+- Only I am allowed to merge branches into `main`. You may create pull requests and review mine.
+- Title: use a conventional commit prefix followed by a description of the task. e.g. `chore: add first migration` and `docs: add README`.
+
 
 ## Layout
 - Repo root: shared Claude config (`.claude/`), this file, `docs/`.
@@ -45,7 +52,7 @@ All branch names will follow this format: `bc/{type}/{xxx}-{description}`, where
 - Each project gets its own `CLAUDE.md` for project-specific commands and conventions.
 
 ## Commands
-TBC
+Create Pull Request: `gh pr create --base main --head <branch-name> --title <title>`
 
 ## Workflow
 1. Non-trivial work starts in Plan Mode (or via the `planner` agent). Get approval before editing.
@@ -69,5 +76,4 @@ TBC
 - Secrets: dotnet user secrets locally; Azure Key Vault in production (managed identity). Never hard-code keys or commit env files.
 - UI follows the design system in `docs/design-system/` (README = rules, `tokens.json` = source of truth, `tokens.css` generated from it). Read its README before building UI. Browsable copy: https://claude.ai/artifact/NSv7scAqkJAVuMrooXjRYf
 - Backend slices (ADR-0009): one file per use case with a `Command`/`Query` record, a `Handler` class with a single `Handle(request, ct)` method, and `Map(RouteGroupBuilder)`. Endpoints stay thin: no business logic in lambdas. Handlers never call other handlers; shared logic goes in `Cocia.Domain`.
-- API endpoints (ADR-0011): `.WithName("<UseCase>")`, `TypedResults`, a `Response` record per slice (never return entities), `.WithTags` per area, enums as strings. Commit the regenerated `apps/api/openapi/Cocia.Api.json` with any API change. Never edit `apps/web/src/api/generated/`; run `pnpm gen:api`.
 - Small, focused PRs; one feature or fix each

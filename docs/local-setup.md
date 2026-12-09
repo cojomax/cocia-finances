@@ -64,6 +64,24 @@ This applies any pending migrations, fills the local database with synthetic dat
 
 Seed data must stay synthetic: never add real institution or account details.
 
+## 6. Run the app
+
+Three processes, each in its own terminal:
+
+```sh
+dotnet run --project apps/api/Cocia.Api   # API on http://localhost:5077
+dotnet run --project apps/bff/Cocia.Bff   # BFF on http://localhost:5018
+cd apps/web && pnpm dev                    # SPA on http://localhost:5173
+```
+
+Open http://localhost:5173. Requests flow:
+
+```
+browser ──/api/*──► Vite (:5173) ──► BFF (:5018) ──strips /api──► API (:5077) ──► Postgres
+```
+
+The web app only ever calls `/api/*` on its own origin; only the BFF knows where the API is (see `apps/bff/CLAUDE.md`).
+
 ## How configuration flows
 
 ```

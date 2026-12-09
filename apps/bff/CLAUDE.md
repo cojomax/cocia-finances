@@ -1,0 +1,44 @@
+# Cocia.Bff
+
+ASP.NET Core Backend-for-Frontend (.NET 10, ADR-0002). The only public service: the browser talks to the BFF and nothing else. See the root `CLAUDE.md` for conventions.
+
+## Commands
+- Build: `dotnet build apps/bff/Cocia.Bff`
+- Run: `dotnet run --project apps/bff/Cocia.Bff` (`http` profile, http://localhost:5018)
+- Tests: `dotnet test --project tests/Cocia.Bff.Tests`
+
+## What it does
+| Path | Handled by |
+|---|---|
+| `/api/{**rest}` | YARP: forwarded to Cocia.Api as `/{rest}` (prefix stripped), method, query, body and status unchanged |
+| `/health/live` | The BFF's own liveness check (does not call the API) |
+| anything else | Static files from `wwwroot`, falling back to `index.html` for client-side routes |
+
+- Routes and transforms live in `appsettings.json` under `ReverseProxy`. Prefer config over code for proxy changes.
+- `/api/*` never falls back to `index.html`: an unknown API path returns the API's own 404.
+- If the API is unreachable, the BFF returns 502.
+- Caching: `index.html` (and the fallback) is sent with `Cache-Control: no-cache`; `/assets/*` (Vite-fingerprinted) with `public, max-age=31536000, immutable`.
+
+## Configuration
+- API address: `ReverseProxy:Clusters:api:Destinations:default:Address`.
+  - Development: `http://localhost:5077` (Cocia.Api's `http` profile) in `appsettings.Development.json`.
+  - Containers / Azure: set the env var `ReverseProxy__Clusters__api__Destinations__default__Address`.
+  - Left empty, the BFF refuses to start (`No address found for destination 'default' on cluster 'api'`).
+- `wwwroot` is not committed: the container image copies the Vite build (`apps/web/dist`) into it. Locally, use the Vite dev server instead (below).
+
+## Local development
+Browser → Vite (`pnpm dev`, :5173, HMR) → BFF (:5018) → Cocia.Api (:5077). Vite proxies `/api` to the BFF unchanged, keeping the browser's `Host` (no `changeOrigin`); the BFF strips the prefix. The web app never knows the API's address.
+
+## Logging
+`Yarp` logs at Warning: at Information it logs every proxied URL including the query string, which will carry financial filter values (no financial data in logs).
+
+## Not yet here
+- **No external ingress before Phase 2 auth.** Everything under `/api/*` is forwarded anonymously, so until login ships the BFF must stay private (or behind IP restriction / ACA Easy Auth). Never deploy with `ASPNETCORE_ENVIRONMENT=Development` (it exposes `/api/openapi`).
+- OIDC login and the cookie session (Phase 2). When added:
+  - proxy the auth paths (e.g. `/signin-oidc`, `/bff/*`) from Vite the same way as `/api` (no `changeOrigin`), so redirect URIs use the Vite origin;
+  - strip `Cookie` and `Authorization` on the `api` route, attach the BFF's own token, and drop `Set-Cookie` from API responses;
+  - require an anti-CSRF header (e.g. `X-CSRF: 1`) on `/api/*`, plus a `SameSite` session cookie.
+- BFF → API service-to-service auth (ADR-0002 consequences).
+- Before the first Azure deploy: `UseForwardedHeaders` (`XForwardedFor | XForwardedProto`, known networks limited to the ACA environment), a concrete `AllowedHosts`, and security headers (HSTS, CSP, `nosniff`, `frame-ancestors`, `Referrer-Policy`). Don't ship source maps in `wwwroot`.
+- SignalR hub.
+- Narrowing which API paths are exposed: today everything under `/api/*` is forwarded, including the API's `/health/*` and, in Development, `/openapi`.

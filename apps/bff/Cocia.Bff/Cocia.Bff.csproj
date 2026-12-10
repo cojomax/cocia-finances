@@ -1,12 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
+  <!-- Names prefixed Cfin are defined here and can be renamed freely (update apps/bff/CLAUDE.md too).
+       Everything else (Content, ResolvedFileToPublish, RelativePath, ComputeFilesToPublish, ...)
+       belongs to MSBuild / the .NET SDK and must keep its exact name. -->
+
   <PropertyGroup>
     <!-- The React app (apps/web). Its Vite build becomes wwwroot in the publish output. -->
-    <WebRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '..', '..', 'web'))</WebRoot>
-    <WebDist>$(WebRoot)dist/</WebDist>
+    <CfinWebRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '..', '..', 'web'))</CfinWebRoot>
+    <CfinWebDist>$(CfinWebRoot)dist/</CfinWebDist>
     <!-- Set to true to publish without the SPA, when the caller puts apps/web/dist into the
          output's wwwroot/ itself (e.g. a Node stage in the Dockerfile). -->
-    <SkipWebBuild Condition="'$(SkipWebBuild)' == ''">false</SkipWebBuild>
+    <CfinSkipWebBuild Condition="'$(CfinSkipWebBuild)' == ''">false</CfinSkipWebBuild>
   </PropertyGroup>
 
   <ItemGroup>
@@ -25,16 +29,16 @@
     On publish only (not build/run: locally the SPA is served by the Vite dev server):
     build apps/web and publish its dist/ as wwwroot/.
   -->
-  <Target Name="PublishWebApp" AfterTargets="ComputeFilesToPublish" Condition="'$(SkipWebBuild)' != 'true'">
-    <Exec WorkingDirectory="$(WebRoot)" Command="pnpm install --frozen-lockfile" />
-    <Exec WorkingDirectory="$(WebRoot)" Command="pnpm build" />
+  <Target Name="CfinPublishWebApp" AfterTargets="ComputeFilesToPublish" Condition="'$(CfinSkipWebBuild)' != 'true'">
+    <Exec WorkingDirectory="$(CfinWebRoot)" Command="pnpm install --frozen-lockfile" />
+    <Exec WorkingDirectory="$(CfinWebRoot)" Command="pnpm build" />
 
-    <Error Condition="!Exists('$(WebDist)index.html')" Text="Web build produced no $(WebDist)index.html; refusing to publish a BFF without the SPA." />
+    <Error Condition="!Exists('$(CfinWebDist)index.html')" Text="Web build produced no $(CfinWebDist)index.html; refusing to publish a BFF without the SPA." />
 
     <ItemGroup>
       <!-- Never ship source maps (apps/bff/CLAUDE.md). -->
-      <WebDistFiles Include="$(WebDist)**" Exclude="$(WebDist)**/*.map" />
-      <ResolvedFileToPublish Include="@(WebDistFiles->'%(FullPath)')">
+      <CfinWebDistFiles Include="$(CfinWebDist)**" Exclude="$(CfinWebDist)**/*.map" />
+      <ResolvedFileToPublish Include="@(CfinWebDistFiles->'%(FullPath)')">
         <RelativePath>wwwroot/%(RecursiveDir)%(Filename)%(Extension)</RelativePath>
         <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         <ExcludeFromSingleFile>true</ExcludeFromSingleFile>

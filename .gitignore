@@ -57,10 +57,7 @@ override.tf.json
 # Generated API client (regenerate with `npm run gen:api`, ADR-0011)
 apps/web/src/api/generated/
 
-# Claude Code worktrees
-.claude/worktrees/
-
-# pnpm only (ADR-0011 / CLAUDE.md): never commit an npm lockfile
+# pnpm only (ADR-0011 / CLAUDE.md): never commit an NPM lockfile
 package-lock.json
 
 # Local publish output (dotnet publish -o out/...)

@@ -6,6 +6,7 @@ ASP.NET Core Backend-for-Frontend (.NET 10, ADR-0002). The only public service: 
 - Build: `dotnet build apps/bff/Cocia.Bff`
 - Run: `dotnet run --project apps/bff/Cocia.Bff` (`http` profile, http://localhost:5018)
 - Tests: `dotnet test --project tests/Cocia.Bff.Tests`
+- Publish (with the SPA): `dotnet publish apps/bff/Cocia.Bff -c Release -o out/bff`. Needs Node + pnpm (see `apps/web/CLAUDE.md`).
 
 ## What it does
 | Path | Handled by |
@@ -24,7 +25,25 @@ ASP.NET Core Backend-for-Frontend (.NET 10, ADR-0002). The only public service: 
   - Development: `http://localhost:5077` (Cocia.Api's `http` profile) in `appsettings.Development.json`.
   - Containers / Azure: set the env var `ReverseProxy__Clusters__api__Destinations__default__Address`.
   - Left empty, the BFF refuses to start (`No address found for destination 'default' on cluster 'api'`).
-- `wwwroot` is not committed: the container image copies the Vite build (`apps/web/dist`) into it. Locally, use the Vite dev server instead (below).
+- `wwwroot` is not committed. Locally, use the Vite dev server instead (below).
+
+## Production build (SPA in `wwwroot`)
+`dotnet publish` runs the `cfPublishWebApp` target in `Cocia.Bff.csproj`: `pnpm install --frozen-lockfile` and `pnpm build` in `apps/web`, then publishes `apps/web/dist/**` as `wwwroot/**` (source maps excluded). `dotnet build` / `dotnet run` never build the web app.
+- Publish fails if the web build fails or produces no `index.html`.
+- The project's own `wwwroot/` is never published (it may hold a stale build): the output's `wwwroot/` comes only from the web build.
+- Every publish runs `pnpm install` and the full web build (no incremental check), so it touches your `apps/web/node_modules` and regenerates `src/api/generated`.
+- `-p:cfSkipWebBuild=true` publishes without the SPA (no `wwwroot/` in the output). Use it in a Dockerfile that builds the web app in a Node stage and copies `dist` into `/app/wwwroot`, so the .NET SDK image needs no Node.
+- Anywhere that publishes with the web build (CI runner, Docker Node stage) needs Node 26+, the pinned pnpm (corepack or `pnpm/action-setup`), and `apps/api/openapi/cociafin.json`: `pnpm build` runs `gen:api` first, so a Docker build context needs `apps/api/openapi/`, not just `apps/web`.
+
+Run the published build locally (from its own folder: the content root, and so `wwwroot`, is the working directory, not the DLL's folder):
+```sh
+dotnet publish apps/bff/Cocia.Bff -c Release -o out/bff
+cd out/bff
+ReverseProxy__Clusters__api__Destinations__default__Address=http://localhost:5077 \
+ASPNETCORE_URLS=http://localhost:5018 \
+  dotnet Cocia.Bff.dll
+```
+`wwwroot` must exist when the BFF starts; if it's missing, no static files (and no SPA fallback) are served until a restart.
 
 ## Local development
 Browser → Vite (`pnpm dev`, :5173, HMR) → BFF (:5018) → Cocia.Api (:5077). Vite proxies `/api` to the BFF unchanged, keeping the browser's `Host` (no `changeOrigin`); the BFF strips the prefix. The web app never knows the API's address.

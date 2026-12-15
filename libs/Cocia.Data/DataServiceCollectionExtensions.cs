@@ -10,7 +10,7 @@ public static class DataServiceCollectionExtensions
     public static IServiceCollection AddCociaData(this IServiceCollection services)
     {
         services.TryAddSingleton(TimeProvider.System);
-        services.AddSingleton<AuditTimestampsInterceptor>();
+        services.TryAddSingleton<AuditTimestampsInterceptor>();
         services.AddDbContext<AppDbContext>((sp, options) =>
         {
             string connectionString = sp.GetRequiredService<IConfiguration>().GetConnectionString("Default")

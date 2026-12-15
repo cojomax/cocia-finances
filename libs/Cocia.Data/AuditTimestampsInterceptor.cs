@@ -12,7 +12,7 @@ namespace Cocia.Data;
 /// Only change-tracked saves pass through here. <c>ExecuteUpdate</c>, <c>ExecuteDelete</c> and raw SQL
 /// bypass it and must set <c>updated_at</c> explicitly.
 /// </remarks>
-public sealed class AuditTimestampsInterceptor(TimeProvider time) : SaveChangesInterceptor
+internal sealed class AuditTimestampsInterceptor(TimeProvider time) : SaveChangesInterceptor
 {
     public override InterceptionResult<int> SavingChanges(
         DbContextEventData eventData,
@@ -38,7 +38,7 @@ public sealed class AuditTimestampsInterceptor(TimeProvider time) : SaveChangesI
             return;
         }
 
-        DateTimeOffset now = time.GetUtcNow();
+        var now = time.GetUtcNow();
 
         foreach (var entry in context.ChangeTracker.Entries<Entity>())
         {
